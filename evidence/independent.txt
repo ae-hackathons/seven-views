@@ -1,0 +1,5 @@
+h=17 shapes=8 tables=3 binary exclusions=1 cyclic exclusions=2
+h=16 shapes=8 tables=383 binary exclusions=376 cyclic exclusions=7
+h=15 shapes=1 tables=43 binary exclusions=37 cyclic exclusions=6
+h=14 shapes=1 tables=217502 binary exclusions=217190 cyclic exclusions=312
+h=18 shapes=4 tables=4 binary exclusions=0 cyclic exclusions=4

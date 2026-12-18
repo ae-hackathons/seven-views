@@ -1,0 +1,101 @@
+name = "tomography"
+version = "0.1.0"
+defaultTargets = ["Renyi", "Parity", "Connectivity", "Minors", "Chains", "Fourteen", "Bounds", "NineResult", "EdgeBudget"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.19.0"
+
+[[lean_lib]]
+name = "Renyi"
+
+[[lean_lib]]
+name = "Parity"
+
+[[lean_lib]]
+name = "Connectivity"
+
+[[lean_lib]]
+name = "Minors"
+
+[[lean_lib]]
+name = "Atoms"
+
+[[lean_lib]]
+name = "Masks"
+
+[[lean_lib]]
+name = "Screen"
+
+[[lean_lib]]
+name = "Sweep"
+
+[[lean_lib]]
+name = "Linear"
+
+[[lean_lib]]
+name = "Witnesses"
+
+[[lean_lib]]
+name = "Decision"
+
+[[lean_lib]]
+name = "Bridge"
+
+[[lean_lib]]
+name = "PolygonData"
+
+[[lean_lib]]
+name = "Polygon"
+
+[[lean_lib]]
+name = "Chains"
+
+[[lean_lib]]
+name = "Fourteen"
+
+[[lean_lib]]
+name = "Bounds"
+
+[[lean_lib]]
+name = "Cycle"
+
+[[lean_lib]]
+name = "NineAtoms"
+
+[[lean_lib]]
+name = "NineMasks"
+
+[[lean_lib]]
+name = "NineScreen"
+
+[[lean_lib]]
+name = "NineCheck"
+
+[[lean_lib]]
+name = "NineReplay"
+
+[[lean_lib]]
+name = "NineDecision"
+
+[[lean_lib]]
+name = "NineGenerate"
+
+[[lean_lib]]
+name = "NineWalk"
+
+[[lean_lib]]
+name = "NineCoverage"
+
+[[lean_lib]]
+name = "NineReduction"
+
+[[lean_lib]]
+name = "NineGeometry"
+
+[[lean_lib]]
+name = "NineResult"
+
+[[lean_lib]]
+name = "EdgeBudget"

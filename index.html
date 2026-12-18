@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seven Views, Two Images</title>
+<meta name="description" content="Compare two different ten-pixel images with identical line counts in seven directions. Explore a computer-assisted proof of minimality.">
+<meta property="og:image" content="https://ae-hackathons.github.io/seven-views/cover.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b2c;color:#f6f6ed;font:17px/1.48 Arial,sans-serif}main{margin:auto;max-width:1160px;padding:24px 4% 54px}
+header,nav,.row,footer,.pair,.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header,footer{font-size:14px}header{padding-bottom:15px;border-bottom:1px solid #354357}a{color:#b2f1e8;text-underline-offset:4px}small,header strong{letter-spacing:1.8px;text-transform:uppercase;font: bold 13px monospace;color:#b7c8dd}h1,h2,p{margin:0}h1{font:normal clamp(38px,5.5vw,74px)/1.12 Georgia;letter-spacing:-2px;margin:22px 0 8px}p{color:#c8d5e6}h2{font:normal 31px Georgia;margin:24px 0 12px}
+.layout{display:grid;grid-template-columns:1.6fr 1fr;gap:5%;margin:28px 0 18px}.pair{flex-wrap:nowrap;gap:6%}.pair section{width:47%}.pair b{font-size:19px;color:#51e7cf}.pair section+section b{color:#ffaa83}
+.board{position:relative;display:grid;grid-template-columns:repeat(8,1fr);margin:14px 0}.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.board button{position:relative;background:none;border:0;border-radius:0;padding:0;aspect-ratio:1}.board button:before{content:"";position:absolute;inset:43%;border-radius:50%;background:#63768f}.board button.on:before{inset:15%;border-radius:14%;background:#51e7cf}.pair section+section .on:before{background:#ffaa83}.board button:hover:before,.board button:focus-visible:before{outline:2px solid white;outline-offset:2px}.board button.hot:before{box-shadow:0 0 0 3px #fff}
+button{font:inherit;color:inherit;background:#1c2c42;border:1px solid #4d637d;border-radius:7px;padding:7px 12px;cursor:pointer}button:hover,button:focus-visible{border-color:white}aside button[aria-pressed=true]{background:#eff8ff;color:#101b2c}.controls{justify-content:flex-start;gap:6px;margin:10px 0 18px}.controls button{font:15px monospace;padding:7px 9px}
+#score{font:bold 27px Arial;color:#51e7cf;margin-bottom:5px}#score.changed,.diff{color:#ffae83}#desc,.hint,footer{font-size:15px;color:#bacbe1}.hint{margin-top:12px}#rays{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 12px}#rays button{padding:4px 7px;font:15px/1.3 monospace}#rays span{display:block;font-size:11px;opacity:.8}#focus{font-size:16px;min-height:45px}#extra{border-style:dashed}
+article{border-top:1px solid #354357;margin-top:26px;max-width:920px}article p{max-width:790px;margin:10px 0}footer{margin-top:33px}table{width:100%;max-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:22px 0}th,td{text-align:right;padding:7px;border-bottom:1px solid #354357}th:first-child,td:first-child{text-align:left}th{color:#b7c8dd;font-size:14px}summary{cursor:pointer;font-weight:bold;margin-top:22px}
+@media(max-width:780px){.layout{display:flex;flex-direction:column;gap:20px}.board{max-width:280px}.pair{gap:4%}main{padding-top:16px}header{gap:8px}.row{gap:7px}.row button{font-size:14px}td,th{padding:5px 2px;font-size:13px}}
+</style></head><body><main>
+<header><strong>Discrete tomography</strong><nav><a href="#argument">Proof</a><a href="https://github.com/ae-hackathons/seven-views">Source &amp; Lean</a></nav></header>
+<h1>Seven views, two images</h1>
+<p>These pictures share no pixels. Count along any of the seven directions and every line gives the same answer.</p>
+<div class="layout"><div><div class="pair"><section><div class="row"><b>Image A</b><small id="n0"></small></div><div id="a" class="board"></div></section>
+<section><div class="row"><b>Image B</b><small id="n1"></small></div><div id="b" class="board"></div></section></div>
+<div class="row"><p class="hint">Click any cell to flip it.</p><button id="hull">Show hull</button><button id="reset">Reset images</button></div><p class="hint" id="hullText"></p></div>
+<aside><div aria-live="polite" id="score"></div><p id="desc"></p>
+<div class="controls" id="directions"></div>
+<small>Line offset and counts (A / B)</small><div id="rays"></div>
+<p id="focus" aria-live="polite"></p><button id="extra">Try an eighth direction (3, 1)</button>
+<p class="hint">Select a count to trace its line across both grids.</p></aside></div>
+<article id="argument"><h2>How small can a pair be?</h2>
+<p>Each view counts the pixels on every line parallel to a direction (a, b). At pixel (x, y), the line offset is ay − bx. Lines absent from both images have count zero. The display lists all occupied lines and highlights one at a time.</p>
+<p>Andreas Alpers <a href="https://mediatum.ub.tum.de/doc/1441933/1441933.pdf#page=18">reported a minimum between 8 and 10</a> for seven directions. The pair above is a known construction. Our computer-assisted argument rules out eight and nine for any choice of seven directions on the integer lattice.</p>
+<details open><summary>Why nine pixels fail</summary>
+<p>Cancel common pixels. Every occupied line must still have equally many points from A and B. The two outermost lines of each view must therefore run along edges of the convex hull. Seven views force at least fourteen edges.</p>
+<p>For nine disjoint pixels per image we can list the possible orders of the eighteen points along each projection. Each table records seven such orders, including ties. Here is the full count after symmetry and ordering checks.</p>
+<table><thead><tr><th>Hull vertices</th><th>Tables</th><th>Binary test</th><th>Cycle test</th></tr></thead><tbody>
+<tr><td>17</td><td>3</td><td>1</td><td>2</td></tr><tr><td>16</td><td>383</td><td>376</td><td>7</td></tr><tr><td>15</td><td>43</td><td>37</td><td>6</td></tr><tr><td>14</td><td>217,502</td><td>217,190</td><td>312</td></tr><tr><td>18</td><td>4</td><td>0</td><td>4</td></tr>
+<tr><th>Total</th><th>217,935</th><th>217,604</th><th>331</th></tr></tbody></table>
+<p>The binary test checks necessary parity relations among triangle areas. In the remaining 331 tables, four views force two different line offsets to be equal. Both outcomes contradict a lattice realization.</p></details>
+<h2>What Lean checked</h2><p>Lean 4 verifies the ten-pixel example, cancellation, the generated tables and their exclusions. The geometric argument that every possible pair enters the search remains a written proof. A limited grid demo cannot establish the lower bound.</p>
+<nav><a href="https://github.com/ae-hackathons/seven-views/blob/main/audit.md">Smaller supports</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/nine.md">18-point proof</a><a href="evidence/lean.txt">Lean log</a><a href="evidence/independent.txt">Rerun counts</a></nav></article>
+<footer>Tiago de Gaspari · AIAF Hackathons <a href="https://github.com/ae-hackathons/seven-views/blob/main/priority.md">Prior work</a></footer></main>
+<script>
+const $=id=>document.getElementById(id)
+const seed=[[[0,0],[1,3],[2,-3],[2,-1],[3,2],[4,5],[5,-2],[5,1],[6,4],[7,1]],[[0,1],[1,-2],[2,1],[2,4],[3,-3],[4,0],[5,3],[5,5],[6,-1],[7,2]]]
+const dirs=[[1,0],[0,1],[1,1],[1,-1],[1,2],[2,1],[1,-2],[3,1]]
+const key=([x,y])=>x+8*(5-y), point=k=>[k%8,5-Math.floor(k/8)]
+let sets,view=2,focusK,showHull=false
+function button(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;return b}
+function offset(k,[a,b]){let [x,y]=point(k);return a*y-b*x}
+function counts(d){let m=new Map();sets.forEach((s,i)=>s.forEach(k=>{let t=offset(k,d);if(!m.has(t))m.set(t,[0,0]);m.get(t)[i]++}));return [...m.entries()].sort((a,b)=>a[0]-b[0])}
+const mismatch=([t,[a,b]])=>a!==b
+function select(i){view=i;focusK=undefined;render()}
+dirs.slice(0,7).forEach((d,i)=>$('directions').append(button('('+d+')',()=>select(i))))
+$('extra').onclick=()=>select(view===7?2:7)
+;['a','b'].forEach((id,i)=>{
+ const board=$(id);board.innerHTML='<svg aria-hidden="true" viewBox="0 0 8 9"></svg>'
+ for(let k=0;k<72;k++){
+ let b=button('',()=>{let s=sets[i];if(s.has(k))s.delete(k);else s.add(k);focusK=offset(k,dirs[view]);render()})
+ b.setAttribute('aria-label','Image '+id.toUpperCase()+' at '+point(k));board.append(b)}
+})
+// Monotone chain on the symmetric difference. Collinear edge points
+// remain pixels but do not count as extreme vertices.
+function hull(){
+ const pts=[...sets[0],...sets[1]].filter(k=>sets[0].has(k)!==sets[1].has(k)).map(point).sort(([x,y],[a,b])=>x-a||y-b)
+ if(pts.length<3)return pts
+ function half(arr){
+  const path=[]
+  for(const [x,y] of arr){
+   while(path.length>1){
+    const [a,b]=path.at(-2),[c,d]=path.at(-1)
+    if((c-a)*(y-b)>(d-b)*(x-a))break
+    path.pop()
+   }
+   path.push([x,y])
+  }
+  return path.slice(0,-1)
+ }
+ return half(pts).concat(half(pts.reverse()))
+}
+$('hull').onclick=()=>{showHull=!showHull;render()}
+function render(){
+ const poly=hull()
+ $('hull').textContent=showHull?'Hide hull':'Show hull'
+ $('hull').setAttribute('aria-pressed',showHull)
+ $('hullText').textContent=showHull?'The shared outline encloses all differing pixels. It has '+poly.length+' extreme vertices. White lines mark the selected offset.':''
+ let d=dirs[view],rows=counts(d),bad=rows.filter(mismatch),total=dirs.slice(0,7).filter(u=>!counts(u).some(mismatch)).length
+ let same=sets[0].size===sets[1].size&&[...sets[0]].every(k=>sets[1].has(k))
+ $('score').textContent=total+' of 7 views match'
+ $('score').className=total===7?'':'changed'
+ $('desc').textContent=same?'The images are now identical.':(view===7?'Eighth view':'Selected view')+' ('+d+') '+(bad.length?'differs on '+bad.length+' line'+(bad.length===1?'':'s')+'.':'matches on every line.')
+ $('extra').textContent=view===7?'Back to the seven views':'Try an eighth direction (3, 1)'
+ ;[...$('directions').children].forEach((b,i)=>{b.setAttribute('aria-pressed',view===i);b.className=counts(dirs[i]).some(mismatch)?'diff':''})
+ let curr=rows.find(r=>r[0]===focusK)||bad[0]||rows.find(r=>r[1][0]>1)||rows[Math.floor(rows.length/2)];focusK=curr?.[0]
+ $('rays').replaceChildren()
+ for(let r of rows){let [k,[a,b]]=r,bn=button('',()=>{focusK=k;render();$('rays').querySelector('[aria-pressed=true]').focus({preventScroll:true})});bn.innerHTML='<span>'+k+'</span>'+a+'/'+b;bn.className=mismatch(r)?'diff':'';bn.setAttribute('aria-pressed',k===focusK);bn.setAttribute('aria-label','Offset '+k+', A '+a+', B '+b);$('rays').append(bn)}
+ $('focus').textContent=curr?'Offset '+focusK+' has '+curr[1][0]+' in A and '+curr[1][1]+' in B.':'Both images are empty.'
+ ;['a','b'].forEach((id,i)=>{let board=$(id);$('n'+i).textContent=sets[i].size+' pixels'
+ let svg=board.firstElementChild;svg.innerHTML=''
+ if(curr){let [a,b]=d, k=Array.from({length:72},(_,j)=>j).find(k=>offset(k,d)===focusK),[x,y]=point(k);svg.innerHTML='<line x1="'+(x+.5-12*a)+'" y1="'+(5.5-y+12*b)+'" x2="'+(x+.5+12*a)+'" y2="'+(5.5-y-12*b)+'" stroke="#ecf6ff" stroke-width=".055"/>'}
+ if(showHull){
+  for(const [x,y] of poly)svg.innerHTML+='<circle cx="'+(x+.5)+'" cy="'+(5.5-y)+'" r=".15" fill="#ffda78"/>'
+  if(poly.length>1)svg.innerHTML+='<polygon points="'+poly.map(([x,y])=>(x+.5)+','+(5.5-y)).join(' ')+'" stroke="#ffda78" stroke-width=".066" fill="none"/>'
+ }
+ board.querySelectorAll('button').forEach((b,k)=>{b.className=sets[i].has(k)?'on'+(offset(k,d)===focusK?' hot':''):'';b.setAttribute('aria-pressed',sets[i].has(k))})})
+}
+function reset(){showHull=false;sets=seed.map(ps=>new Set(ps.map(key)));select(2)}
+$('reset').onclick=reset;reset()
+</script></body></html>

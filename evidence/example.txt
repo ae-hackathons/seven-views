@@ -1,0 +1,21 @@
+View (1, 0) matches
+View (0, 1) matches
+View (1, 1) matches
+View (1, -1) matches
+View (1, 2) matches
+View (2, 1) matches
+View (1, -2) matches
+View (3, 1) distinguishes the pair
+All 144 one-cell edits break all seven equalities.
+17-vertex example, zero-based labels. Rows in view order:
+001234568876543217
+100123457887654326
+210012346788765435
+321001235678876544
+432100124567887653
+543210013456788762
+654321002345678871
+Four views (0, 1, 2, 3)
+r [0, 15, 13, 11, 9, 17, 6, 4, 2]
+s [1, 3, 5, 7, 8, 10, 12, 14, 16]
+Verified 36 ties. Ranks at r6 and r3 in first selected view: 5 6

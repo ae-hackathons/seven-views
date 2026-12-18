@@ -1,0 +1,70 @@
+Checking Renyi
+Checking Parity
+Checking Connectivity
+Checking Minors
+Checking Atoms
+Checking Masks
+Checking Screen
+Checking Sweep
+Checking Linear
+Checking Witnesses
+Checking Decision
+'Tomography.Audit.no_realization' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking Bridge
+'Tomography.Audit.no_sweep' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking PolygonData
+Checking Polygon
+Checking Chains
+Checking Fourteen
+Checking Bounds
+Checking Cycle
+Checking NineAtoms
+Checking NineMasks
+Checking NineScreen
+Checking NineCheck
+Checking NineReplay
+Checking NineDecision
+'Tomography.Nine.no_listed_pair' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking NineGenerate
+Checking NineWalk
+Checking NineCoverage
+'Tomography.Nine.Generate.no_generated' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Checking NineReduction
+Checking NineGeometry
+Checking NineResult
+'Tomography.Nine.no_projection_table' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Tomography.renyi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.remaining_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.twenty_of_two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Cut.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.four_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.sixteen_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.sixteen_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.eighteen_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.eighteen_hulls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.forced_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.outside_starts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.sweep_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.minor_system' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.binary_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Audit.no_chains' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Tomography.Audit.no_fourteen' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Tomography.Audit.no_sixteen_polygon' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Tomography.Audit.no_chains (s : Audit.Shape) (p : Audit.V → Point) (inj : Function.Injective p) (origin : p 0 = (0, 0))
+  (hull : ∀ (i j : Audit.V), 0 < ↑i → i < j → ↑j < 14 → offset (p i) (p j) ≠ 0) (d : Fin 7 → Point)
+  (a : Fin 7 → Audit.Plan) (order : ∀ (i j : Fin 7), i < j → 0 < offset (d i) (d j))
+  (valid : ∀ (i : Fin 7), d i ≠ (0, 0)) (mem : ∀ (i : Fin 7), a i ∈ Audit.plans s ↑i)
+  (real : ∀ (i : Fin 7) (u v : Audit.V), a i u ≤ a i v ↔ offset (d i) (p u) ≤ offset (d i) (p v)) : False
+Tomography.Audit.no_sixteen_polygon (p : Audit.V → Point) (origin : p 0 = (0, 0))
+  (distinct : offset (Audit.edge p 0) (Audit.edge p 4) ≠ 0)
+  (chords :
+    ∀ (i : Fin 7),
+      ∃ u, u ≠ (0, 0) ∧ ∀ (j : Fin 8), offset u (p ⟨(↑i + ↑j + 1) % 16, ⋯⟩) = offset u (p ⟨(↑i + 16 - ↑j) % 16, ⋯⟩)) :
+  False
+'Tomography.ten_exists' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Tomography.ambiguity_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.nine_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Nine.four_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.Nine.no_listed_pair' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Tomography.Nine.Generate.no_generated' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'Tomography.Nine.no_projection_table' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
