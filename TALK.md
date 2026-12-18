@@ -1,6 +1,6 @@
 # Seven Views, Two Images
 
-Five-minute talk by Tiago de Gaspari. Allow about 25 seconds per slide and 50 seconds for the demo.
+Five-minute talk by Tiago de Gaspari. Allow 45 seconds for the demonstration on slide 4.
 
 ## 1. Seven views, two images
 
@@ -8,122 +8,132 @@ Tiago de Gaspari
 
 AIAF Hackathons
 
-Imagine having seven perfect scans of a picture and still getting every pixel wrong. I used Codex and Lean to investigate the smallest picture where that can happen.
+Imagine a scanner looking for tiny specks inside a sealed box. It tells you how many specks each ray crosses. Can you work backwards to find exactly where they are? I used Codex and Lean to study the simplest version of that question.
 
 Sources
 
-https://ae-hackathons.github.io/seven-views/
-https://github.com/ae-hackathons/seven-views/blob/main/Bounds.lean
+https://github.com/ae-hackathons/seven-views/blob/main/Renyi.lean
 
-## 2. How few pixels can fool seven X-rays?
+## 2. Can you tell these two pictures apart?
 
-8 ≤ ψ(7) ≤ 10
+1  0       0  1
+0  1       1  0
 
-Alpers bounded the minimum number of pixels per image.
+A 1 means a dark pixel. A 0 means an empty spot. Our scanner counts dark pixels along each line.
 
-“It is an interesting open question to determine the precise values of ψℤᵈ(m), even for small m.”
+Every row has one. Every column has one. The two scans agree even though every pixel moved.
 
-Andreas Alpers, On the Tomography of Discrete Structures, Table 4
+Read across the first picture, then down. Both times you hear one, one. Now repeat for the other picture. A diagonal scan would tell these pictures apart. One view means measuring every parallel line in a single direction.
 
-In Table 4, Alpers lists eight and ten as the lower and upper bounds. The question allows us to choose any seven nonparallel directions. The real plane has a different answer. Our pixels have integer coordinates.
+Sources
+
+https://github.com/ae-hackathons/seven-views/blob/main/Renyi.lean
+
+## 3. Would seven angles settle it?
+
+How small can a hidden pair be?
+
+Imagine reconstructing a picture from seven scans. If two pictures give the same counts, even perfect software has to guess between them.
+
+Andreas Alpers reported that the smallest such pair had between eight and ten dark pixels per picture. Which was it?
+
+The earlier bounds in Alpers’ Table 4
+
+Our pictures are dots on a square grid that can extend forever. One view gives every line count in one direction. Opposite directions count as the same view. We ask how small two different pictures can be if some seven views agree.
 
 Sources
 
 https://mediatum.ub.tum.de/doc/1441933/1441933.pdf#page=18
-Andreas Alpers, On the Tomography of Discrete Structures, Table 4 and preceding paragraph. The quotation uses inline notation for the subscript.
 
-## 3. Ten pixels already hide a different image
+## 4. Ten dots can fool all seven scans
 
-Follow the white line. Each image has one pixel on it, in a different spot.
+Follow the white line. It hits one dot in each picture, in a different place.
 
-Change direction, try an eighth view, then flip one pixel.
+Try all seven angles. Then try an eighth or click a dot to remove it.
 
 Open the live demo
 
-Select the diagonal at offset −2. Choose a second direction. The equality persists on every line. Now try (3, 1) and show the mismatch. Reset and switch off one pixel. The known example gives an upper bound. Our question is whether a smaller pair exists.
+Show the diagonal at offset −2. Compare a second view. Every line count agrees. Try (3,1), then reset. Switch one pixel off to see all seven comparisons fail. This known pair proves that ten dots are enough. Can anyone do it with nine?
 
 Sources
 
 https://ae-hackathons.github.io/seven-views/
-https://github.com/ae-hackathons/seven-views/blob/main/evidence/example.txt
-Viviana Ghiglione, Table 3.1. https://mediatum.ub.tum.de/doc/1453778/882647.pdf#page=67
+https://github.com/ae-hackathons/seven-views/blob/main/Bounds.lean
+https://mediatum.ub.tum.de/doc/1453778/882647.pdf#page=67
 
-## 4. The smallest pair has ten pixels each
+## 5. Nine dots are safe. Ten can fool us.
 
-ψ(7) = 10
+The minimum is ten dots per picture.
 
-For any seven nonparallel lattice directions, the line counts determine every image of at most nine pixels among images of that size or smaller.
+With nine dots or fewer, any seven different viewing angles on the grid pin down the picture exactly.
 
-Lean 4 verifies both bounds on the entire integer lattice. The proof places no limit on coordinates or slopes.
+At ten, the wrong choice of angles can hide a completely different picture. The demo shows one such choice.
 
-The minimum runs over all choices of seven directions. The lower bound applies to every choice. One example suffices for the upper bound. We tried two ways to prove the lower bound.
+This is a guarantee about perfect line counts on a grid. It says only one picture fits the measurements. It gives no guarantee about speed, noisy data or real medical scans. Here is why nine is impossible.
 
 Sources
 
 https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean
-https://github.com/ae-hackathons/seven-views/blob/main/Bounds.lean
 
-## 5. Our first approach traced the boundary
+## 6. How many places can two pictures use?
 
-Each outer line needs a pixel of each color after we cancel shared pixels.
+The pair on the left uses 20 places. Now imagine two pictures with only nine dots each.
 
-7 views × 2 edges = 14
+9 + 9 = 18 at most
 
-This led us to enumerate 217,935 tables for 18 points. Lean rejected every table, but we still had to justify the list by hand.
+If we can show that a matching pair needs at least 20 places, we can rule out nine dots or fewer.
 
-The gold outline joins the 14 extreme vertices in the ten-pixel example.
+Imagine laying the grids on top of each other. Count a place only once if both pictures use it.
 
-The outline shows fourteen extreme vertices. Each matching view forces two supporting edges once shared pixels are removed. We used these edges to constrain the order of lines. Could we avoid the entire enumeration?
-
-Sources
-
-https://github.com/ae-hackathons/seven-views/blob/main/audit.md
-https://github.com/ae-hackathons/seven-views/blob/main/nine.md
-https://github.com/ae-hackathons/seven-views/blob/main/review/REVIEW.md
-
-## 6. A second proof starts with powers
-
-What can nine powers tell us?
-
-Project each pixel onto a number line. Sum the positions, then their squares, then their cubes. Compare the two images at each step.
-
-For different images with at most nine pixels each, some projection must give different sums by the ninth power.
-
-Following Andreas Alpers, consider the difference of the two sums of (sx + ty) raised to power q. Choose a projection separating the points. Newton’s identities recover the polynomial whose roots are the projected positions from the first nine power sums and the count. Different images must therefore disagree.
+The two panels use the same grid. Imagine laying them on top of one another. The example has no overlap, so it uses twenty places. Any pair with at most nine dots each uses at most eighteen. Our first approach traced the gold outline. The finished proof only needs the positions.
 
 Sources
 
-https://arxiv.org/html/2612.15212v1
+https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean
+
+## 7. Adding squares can reveal a difference
+
+0 + 2 = 1 + 1
+
+Number the diagonals of our tiny pictures 0, 1 and 2. The dots land on lines 0 and 2 in one picture and both on line 1 in the other.
+
+Square each number first and we get 4 versus 2. We can also try cubes, fourth powers and so on until we find a difference.
+
+Start with the top left corner as zero. Moving right or down adds one. The numbers on the four cells are zero and one, then one and two. The two pictures have the same sum but different sums of squares. We can keep going with cubes and higher powers.
+
+Sources
+
 https://github.com/ae-hackathons/seven-views/blob/main/PowerSums.lean
 
-## 7. Seven matching views force seven factors
+## 8. Why only three powers matter
 
-Only degrees 7, 8 and 9 remain
+Only powers 7, 8 and 9 remain.
 
-At the first power that distinguishes the images, the difference is a polynomial in the two projection weights.
+For two different nine-dot pictures, some angle reveals a difference by the ninth power. Nine power sums are enough to recover nine line numbers.
 
-Each matching view makes that polynomial vanish along a different line. Seven line factors require degree at least seven.
+But seven angles give a tie. A power below seven cannot tie at seven angles unless it ties everywhere.
 
-For direction (u,v), use weights (−v,u) to recover the measured offsets. Equal counts force zero difference there and at every multiple of those weights. The linear form us + vt divides the homogeneous polynomial. Lean clears denominators as it removes each factor.
+Pick an angle that puts every dot on its own line. Newton’s identities show that nine sums recover the nine positions, including repeats. Now vary the angle. The score difference for power k is a polynomial of degree at most k in the slope, using coordinates that keep all seven slopes finite. Like a straight line that can cross zero only once, a nonzero polynomial of degree k has at most k roots. That leaves seven, eight or nine.
 
 Sources
 
+https://github.com/ae-hackathons/seven-views/blob/main/PowerSums.lean
 https://github.com/ae-hackathons/seven-views/blob/main/BinaryForms.lean
-https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean
+https://arxiv.org/html/2612.15212v1
 
-## 8. Each degree has a useful prime
+## 9. A shortcut with remainders
 
-We want every binomial coefficient to survive when we take remainders. A different prime works for each degree.
+Squaring (x + y) gives x² + 2xy + y². The numbers in front are 1, 2 and 1. We can do the same for higher powers.
 
-Degree 7 works modulo 2. Every entry is odd.
+At power 7, every number in the list is odd.
 
 1     7     21     35     35     21     7     1
 
-For degree 8, use 3. For degree 9, use 5. We change coordinates to keep at most three directions in any one class modulo that prime.
+Divide by 2 and every number leaves 1. So none disappears when we keep just the remainders. For powers 8 and 9, we divide by 3 and 5 instead.
 
-See the balancing proof
+How we choose coordinates
 
-This adapts Alpers’ balancing argument. Minimize the product of the 21 absolute pairwise determinants. If four directions coincide modulo the prime, stretch one coordinate and divide those vectors by the prime. The product gains 21 powers but loses at least 24. That contradicts minimality.
+These are the coefficients when expanding (x + y) to the seventh power. Keeping remainders simplifies the arithmetic without losing any coefficient in the list. Following Alpers, we also change grid coordinates so that at most three of the seven directions look alike after taking remainders. Lean proves this by minimizing a product of areas.
 
 Sources
 
@@ -131,59 +141,78 @@ https://arxiv.org/html/2612.15212v1
 https://github.com/ae-hackathons/seven-views/blob/main/Balance.lean
 https://github.com/ae-hackathons/seven-views/blob/main/MomentAudit.lean
 
-## 9. Nine pixels each leave too little room
+## 10. Where do the 20 places come from?
 
-4 × 5 = 20 sites required
+1    x    x²    x³
+y    xy   x²y   x³y
+y²   xy²  x²y²  x³y²
+y³   xy³  x²y³  x³y³
+y⁴   xy⁴  x²y⁴  x³y⁴
 
-In degree 7, the proof finds 20 independent functions on the occupied sites. Two nine-pixel images have at most 18 sites between them.
+Each formula scores a dot using its column x and row y. At power 7, the first term to survive our test is x³y⁴. That gives four choices of x power and five of y.
 
-The same count gives at least 21 sites in degree 8 and 24 in degree 9. All three cases are impossible.
+Each formula gives a list of scores, one per place. Lean checks that no list can be built by scaling and adding the others.
 
-Read the calculation
-
-Normalize the polynomial and find the first coefficient that survives modulo the chosen prime. In degree seven its index is three. The functions are xⁱyʲ for i from zero to three and j from zero to four. In a proposed dependence, lower moments vanish and the first surviving coefficient isolates one nonzero term. Twenty independent functions need at least twenty sites.
+Imagine writing one list per formula, with one entry per occupied place. Why this rectangle? After balancing, the first surviving term is x cubed times y to the fourth power. Its divisors form four columns and five rows. Suppose a combination of their lists vanished. Multiply by a complementary formula so a chosen term reaches that first survivor. Lower powers tie between the images, and the other top terms vanish in the remainder calculation. The chosen term survives, a contradiction.
 
 Sources
 
 https://github.com/ae-hackathons/seven-views/blob/main/moments.md
-https://github.com/ae-hackathons/seven-views/blob/main/Factors.lean
 https://github.com/ae-hackathons/seven-views/blob/main/MomentAudit.lean
 
-## 10. Lean verifies the full theorem
+## 11. Why 20 lists can’t fit into 18 places
 
-'Tomography.seven_minimum' depends on axioms:
+20 needed. Only 18 available.
 
-[propext, Classical.choice, Quot.sound]
+With 18 places, each list has 18 entries. Any list can be built from 18 basic lists, each with a single 1 and zeros everywhere else.
 
-Lean derives the lower bound from the line counts and checks the ten-pixel example at every integer offset.
+Power 7 needs 20 lists that are independent of each other. Powers 8 and 9 need at least 21 and 24. None fits.
 
-The proof uses only Lean’s standard axioms. It needs no list of possible images or projection tables.
+Read the proof step by step
 
-Read the Lean output
+Think of two places. The lists (1,0) and (0,1) let us build any pair of scores by scaling and adding. A third independent list cannot fit. The same principle works for eighteen places. The three lower bounds all exceed eighteen.
 
-This is the actual axiom report from a clean build with Lean 4.19.0. The final statement says that ten is the least member of the set of attainable sizes. The construction uses kernel evaluation. Codex helped develop the arguments and write and test the Lean files.
+Sources
+
+https://github.com/ae-hackathons/seven-views/blob/main/moments.md
+https://github.com/ae-hackathons/seven-views/blob/main/MomentAudit.lean
+
+## 12. How did we check the proof?
+
+Codex helped write the argument.
+
+Lean checked every step.
+
+Lean is a program that checks mathematical reasoning. We gave it the rules for a picture, a scan and a match.
+
+It verified that nine dots cannot fool seven scans anywhere on the grid. It also checked every line of the ten-dot example.
+
+Read the verification log
+
+A search of even a huge grid could miss a picture farther out. Our first search checked 217,935 possible orderings but left the link to geometry on paper. The second proof works on an unlimited grid. The Lean kernel checks both bounds with only its standard axioms. People still need to check that the definitions match the intended problem and assess prior work.
 
 Sources
 
 https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean
 https://github.com/ae-hackathons/seven-views/blob/main/evidence/moments.txt
+https://github.com/ae-hackathons/seven-views/blob/main/review/REVIEW.md
 
-## 11. Seven views, two images
+## 13. When can we trust a reconstruction?
 
-Ten pixels are enough. Nine cannot work.
+Up to nine dots, seven scans settle it.
 
-The ten-pixel example was known. Our proof closes the gap in Alpers’ table by ruling out every smaller pair.
+At ten dots, even a perfect match to seven scans can leave two answers. No algorithm can tell which picture was there from those counts alone.
 
-Explore the example or check the theorem yourself.
+For the pair we saw, one extra angle reveals the difference.
 
 Read the proof
 
 Try the demo
 
-The new proof builds on Andreas Alpers’ moment method. We welcome review of the theorem statement and prior work. A machine proof establishes the result under the stated definitions. It cannot settle who proved it first. The unsigned parity problem is separate.
+For this ideal grid model, the result tells us when information is missing even with perfect software. You might need another view or knowledge about the object. We are not promising that an eighth view always works. The example predates us. We used Alpers’ method to close the recorded gap, and we welcome references to any earlier proof.
 
 Sources
 
-https://github.com/ae-hackathons/seven-views/blob/main/priority.md
+https://mediatum.ub.tum.de/doc/1441933/1441933.pdf#page=18
 https://arxiv.org/html/2612.15212v1
-https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean
+https://github.com/ae-hackathons/seven-views/blob/main/priority.md
