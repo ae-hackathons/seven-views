@@ -1,0 +1,4 @@
+Known witness, pivot / steps / support: (3, 0, 20)
+q 7 p 2 pivots {3: 80} max descent steps 6
+q 8 p 3 pivots {2: 9, 3: 42, 4: 29} max descent steps 6
+q 9 p 5 pivots {2: 25, 3: 30, 4: 19, 5: 6} max descent steps 5

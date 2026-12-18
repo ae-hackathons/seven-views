@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Seven Views, Two Images</title>
-<meta name="description" content="Compare two different ten-pixel images with identical line counts in seven directions. Explore a computer-assisted proof of minimality.">
+<meta name="description" content="Compare two different ten-pixel images with identical line counts in seven directions. Explore the Lean proof that ten is the minimum.">
 <meta property="og:image" content="https://ae-hackathons.github.io/seven-views/cover.png">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101b2c;color:#f6f6ed;font:17px/1.48 Arial,sans-serif}main{margin:auto;max-width:1160px;padding:24px 4% 54px}
@@ -27,16 +27,15 @@ article{border-top:1px solid #354357;margin-top:26px;max-width:920px}article p{m
 <p class="hint">Select a count to trace its line across both grids.</p></aside></div>
 <article id="argument"><h2>How small can a pair be?</h2>
 <p>Each view counts the pixels on every line parallel to a direction (a, b). At pixel (x, y), the line offset is ay − bx. Lines absent from both images have count zero. The display lists all occupied lines and highlights one at a time.</p>
-<p>Andreas Alpers <a href="https://mediatum.ub.tum.de/doc/1441933/1441933.pdf#page=18">reported a minimum between 8 and 10</a> for seven directions. The pair above is a known construction. Our computer-assisted argument rules out eight and nine for any choice of seven directions on the integer lattice.</p>
+<p>Andreas Alpers <a href="https://mediatum.ub.tum.de/doc/1441933/1441933.pdf#page=18">reported a minimum between 8 and 10</a> for seven directions. The pair above is a known construction. Lean 4 proves the minimum is <strong>ten pixels per image</strong> across all choices of seven nonparallel lattice directions.</p>
 <details open><summary>Why nine pixels fail</summary>
-<p>Cancel common pixels. Every occupied line must still have equally many points from A and B. The two outermost lines of each view must therefore run along edges of the convex hull. Seven views force at least fourteen edges.</p>
-<p>For nine disjoint pixels per image we can list the possible orders of the eighteen points along each projection. Each table records seven such orders, including ties. Here is the full count after symmetry and ordering checks.</p>
-<table><thead><tr><th>Hull vertices</th><th>Tables</th><th>Binary test</th><th>Cycle test</th></tr></thead><tbody>
-<tr><td>17</td><td>3</td><td>1</td><td>2</td></tr><tr><td>16</td><td>383</td><td>376</td><td>7</td></tr><tr><td>15</td><td>43</td><td>37</td><td>6</td></tr><tr><td>14</td><td>217,502</td><td>217,190</td><td>312</td></tr><tr><td>18</td><td>4</td><td>0</td><td>4</td></tr>
-<tr><th>Total</th><th>217,935</th><th>217,604</th><th>331</th></tr></tbody></table>
-<p>The binary test checks necessary parity relations among triangle areas. In the remaining 331 tables, four views force two different line offsets to be equal. Both outcomes contradict a lattice realization.</p></details>
-<h2>What Lean checked</h2><p>Lean 4 verifies the ten-pixel example, cancellation, the generated tables and their exclusions. The geometric argument that every possible pair enters the search remains a written proof. A limited grid demo cannot establish the lower bound.</p>
-<nav><a href="https://github.com/ae-hackathons/seven-views/blob/main/audit.md">Smaller supports</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/nine.md">18-point proof</a><a href="evidence/lean.txt">Lean log</a><a href="evidence/independent.txt">Rerun counts</a></nav></article>
+<p>Two nine-pixel images occupy at most 18 sites together. To distinguish the images, project each pixel onto a line and sum powers of its position. Some projection must give different sums by the ninth power. The seven matching views force the first difference to have degree at least seven.</p>
+<p>Following <a href="https://arxiv.org/html/2612.15212v1">Alpers’ moment method</a>, we choose a prime for each possible degree. This lets us count independent functions on the occupied sites. Each site can support at most one dimension, so the count gives a lower bound on the number of sites.</p>
+<table><thead><tr><th>Degree</th><th>Prime</th><th>Sites required</th></tr></thead><tbody>
+<tr><td>7</td><td>2</td><td>20</td></tr><tr><td>8</td><td>3</td><td>21</td></tr><tr><td>9</td><td>5</td><td>24</td></tr></tbody></table>
+<p>All three bounds exceed 18. The images above attain the minimum of ten pixels each.</p></details>
+<h2>What Lean proved</h2><p>The theorem covers every finite pair on the integer lattice, with no limit on coordinates or slopes. It also checks the example at every offset. The proof uses only Lean’s standard axioms.</p>
+<nav><a href="SevenViews-SecondProof.pdf">Proof PDF</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean">Lean theorem</a><a href="evidence/moments.txt">Build log</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/review/REVIEW.md">Research review</a></nav></article>
 <footer>Tiago de Gaspari · AIAF Hackathons <a href="https://github.com/ae-hackathons/seven-views/blob/main/priority.md">Prior work</a></footer></main>
 <script>
 const $=id=>document.getElementById(id)

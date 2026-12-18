@@ -6,9 +6,7 @@ Literature check dated 18 December 2026
 I found no prior proof of the lower bound ten in the sources searched. The
 upper bound and the particular product construction are old. The candidate
 contribution is the exclusion of eight and nine points per image for every
-choice of seven pairwise nonparallel lattice directions. This assessment
-is conditional on the correctness of the [proof](nine.md), including its
-written geometric reduction.
+choice of seven pairwise nonparallel lattice directions. The [formal proof](SevenProof.lean) establishes the mathematical claim. It cannot establish priority. See the [follow-up review](review/REVIEW.md) for the relation to the recent Alpers preprint.
 
 ## Evidence
 
@@ -65,6 +63,4 @@ cannot establish a public timestamp. This review predates the hackathon release.
 ## Suggested manuscript wording
 
 Alpers recorded 8 ≤ ψ_ℤ²(7) ≤ 10 in Table 4 of his habilitation thesis.
-We give a computer-assisted argument for the matching lower bound of ten.
-The finite exclusions are checked in Lean. The reduction from arbitrary
-lattice configurations to the enumerated cases is given in writing.
+We prove the matching lower bound of ten in Lean by adapting the moment and balancing arguments of [Alpers, Sections 3 and 4](https://arxiv.org/html/2612.15212v1) and choosing a prime for each possible first nonzero degree.

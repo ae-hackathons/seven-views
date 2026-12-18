@@ -1,6 +1,6 @@
 name = "tomography"
 version = "0.1.0"
-defaultTargets = ["Renyi", "Parity", "Connectivity", "Minors", "Chains", "Fourteen", "Bounds", "NineResult", "EdgeBudget"]
+defaultTargets = ["SevenProof", "Renyi", "Parity", "Connectivity", "Minors", "Chains", "Fourteen", "Bounds", "NineResult", "EdgeBudget"]
 
 [[require]]
 name = "mathlib"
@@ -99,3 +99,21 @@ name = "NineResult"
 
 [[lean_lib]]
 name = "EdgeBudget"
+
+[[lean_lib]]
+name = "MomentAudit"
+
+[[lean_lib]]
+name = "Factors"
+
+[[lean_lib]]
+name = "PowerSums"
+
+[[lean_lib]]
+name = "BinaryForms"
+
+[[lean_lib]]
+name = "Balance"
+
+[[lean_lib]]
+name = "SevenProof"

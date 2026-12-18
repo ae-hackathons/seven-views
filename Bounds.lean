@@ -25,11 +25,12 @@ private theorem all_offsets {A B D : Finset Point}
       exact h ⟨p,sub hc,eq⟩
     rw [zero A Finset.subset_union_left, zero B Finset.subset_union_right]
 
+set_option maxHeartbeats 4000000 in
 theorem ten_exists : ∃ A B D : Finset Point, A ≠ B ∧ A.card = 10 ∧ B.card = 10 ∧
     D.card = 7 ∧ Directions D ∧ ∀ d ∈ D, xray A d = xray B d := by
   refine ⟨a10,b10,views,by decide,by decide,by decide,by decide,
           ⟨by decide,by decide⟩,all_offsets ?_⟩
-  native_decide
+  decide +kernel
 
 /-- The only support sizes to exclude in the eight-point problem. -/
 theorem ambiguity_support {A B D : Finset Point} (dirs : Directions D)

@@ -1,0 +1,15 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+Checking Renyi.lean
+Checking Parity.lean
+Checking Bounds.lean
+Checking MomentAudit.lean
+'Tomography.MomentAudit.twenty' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Factors.lean
+'Tomography.MomentAudit.twenty_from_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PowerSums.lean
+Checking BinaryForms.lean
+Checking Balance.lean
+Checking SevenProof.lean
+'Tomography.MomentAudit.uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.ten_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tomography.seven_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,6 @@
+h 14 raw 1 representatives 1 rows by length {7: 10477}
+h 15 raw 15 representatives 1 rows by length {7: 888, 8: 888}
+h 16 raw 120 representatives 8 rows by length {7: 42, 8: 99, 9: 42}
+h 17 raw 204 representatives 8 rows by length {8: 7, 9: 7}
+h 18 raw 36 representatives 4 rows by length {9: 1}
+{'pairs': 16, 'endpoint tests': 4400, 'pair sweeps': 141680, 'extras-only levels': 1232, 'crowded supports': 32}
