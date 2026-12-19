@@ -1,6 +1,8 @@
 # Seven Views, Two Images
 
-[Try the interactive demo](https://ae-hackathons.github.io/seven-views/) · [Read the proof](moments.md) · [PDF](SevenViews-SecondProof.pdf) · [Lean theorem](SevenProof.lean) · [Clean build](evidence/moments.txt)
+[Full paper](https://ae-hackathons.github.io/seven-views/paper.pdf) · [LaTeX source](paper.tex) · [Public slides](https://ae-hackathons.github.io/seven-views/talk.pdf) · [Five-minute talk](TALK.md) · [Submission](SUBMISSION.md) · [Fresh Lean build](proof-check.txt)
+
+[Try the interactive demo](https://ae-hackathons.github.io/seven-views/) · [Read the proof](moments.md) · [Short proof note](SevenViews-SecondProof.pdf) · [Lean theorem](SevenProof.lean) · [Clean build](evidence/moments.txt)
 
 ![Two disjoint ten-pixel images with the same count on the highlighted diagonal](cover.png)
 
@@ -56,6 +58,8 @@ python3 -B nine/reproduce.py
 The last command needs a C++17 compiler with GCC or Clang builtins. It generates both lists afresh, compares full tables including multiplicity, and checks the binary and cyclic counts. See the [rerun](evidence/independent.txt) and [smaller-case counts](evidence/small.txt).
 
 For the earlier geometry modules, see [verify.sh](verify.sh) and [the original Lean output](evidence/lean.txt). These finite checks use native evaluation. The [research log](RESEARCH.md) includes exploratory box searches.
+
+Run pdflatex paper.tex twice to rebuild the paper.
 
 ## Project
 

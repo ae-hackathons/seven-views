@@ -1,0 +1,298 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\X}{\mathcal X}
+\newcommand{\D}{\mathcal D}
+\newcommand{\psiL}{\psi_{\Z^2}}
+\title{The smallest lattice sets with identical X-rays\\in seven directions}
+\author{Tiago de Gaspari}
+\date{Preprint draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove $\psiL(7)=10$. Any seven distinct lattice directions determine
+every set of at most nine lattice points from its line counts. A known
+pair of ten-point sets attains the bound. We specialize the moment method
+of Alpers by choosing the prime according to the degree of the first
+nonzero moment. The only possible degrees for a counterexample are
+$7,8,9$. The primes $2,3,5$, respectively, give lower bounds of
+$20,21,24$ on the number of occupied sites, against an upper bound of
+$18$. We give a self-contained argument and an end-to-end Lean~4
+formalization of both bounds.
+\end{abstract}
+
+\section{The reconstruction problem}
+Two dark pixels on opposite corners of a square have the same row and
+column counts as the other two corners. A diagonal view distinguishes
+these pictures. How small can two different pictures be if \emph{seven}
+views agree?
+
+For $u=(a,b)\in\Z^2\setminus\{0\}$ and $z=(x,y)$ put
+$[u,z]=ay-bx$. The X-ray of a finite set $A\subset\Z^2$ in direction
+$u$ is the function
+\[
+ \X_u A(k)=\#\{z\in A:[u,z]=k\},\qquad k\in\Z .
+\]
+Replacing $u$ by any nonzero parallel lattice vector preserves equality
+of two X-rays. We write $\psiL(m)$ for the least $n$ for which there are
+distinct $n$-point sets with equal X-rays in some $m$ pairwise nonparallel
+directions. Allowing arbitrary real directions gives the same minimum for
+lattice sets. Indeed, a line through a point of $A\setminus B$ must also
+contain a point of $B$, and their difference is a lattice vector.
+
+\begin{theorem}\label{main}
+$\psiL(7)=10$. For every choice of seven directions, equality of all
+seven X-rays implies $A=B$ whenever $|A|\le 9$.
+\end{theorem}
+Summing one X-ray determines the cardinality of the other set.
+Uniqueness here concerns exact measurements on an unbounded lattice.
+It gives neither a reconstruction algorithm nor a stability estimate
+for noisy data.
+
+\section{Prior work and strategy}
+Alpers and Larman \cite[Theorem 2.2]{AL} exclude seven points per image.
+Alpers \cite[Table 4]{H} records $8\le\psiL(7)\le10$. The upper
+bound is a switching construction listed by Ghiglione \cite[Table 3.1]{G}.
+Our task is to rule out eight and nine points without a bound on the
+coordinates or a prescribed set of directions.
+
+We use the homogeneous moments of Alpers \cite[Sections 3 and 4]{A}
+and adapt the determinant descent of his Lemma~4.1. His asymptotic
+bound alone does not settle this small case. Here the degree range is
+short enough to select a prime at which an entire row of Pascal's
+triangle has nonzero entries. This lets us locate one nonzero moment
+after normalization and construct a rectangle of linearly independent
+functions directly. No enumeration of convex polygons is needed.
+
+\section{The first difference of power sums}
+Suppose that two distinct sets of size at most nine have equal X-rays
+in directions $u_1,\ldots,u_7$. Delete their intersection, which contributes
+identically on both sides. Write $A,B$ for the remaining disjoint sets,
+$N=|A|=|B|>0$, and $S=A\cup B$. Define
+\[
+ \D(f)=\sum_{z\in A}f(z)-\sum_{z\in B}f(z),\qquad
+ M_r(s,t)=\D((sx+ty)^r).
+\]
+\begin{lemma}\label{degree}
+There is a least $q$ with $M_q\ne0$, and $7\le q\le N$. Every
+$\D(x^iy^j)$ with $i+j<q$ vanishes. If $u_l=(a_l,b_l)$, then
+$\prod_{l=1}^7(a_ls+b_lt)$ divides $M_q$ in $\Q[s,t]$.
+\end{lemma}
+\begin{proof}
+Choose $c\in\Z$ such that $x+cy$ separates the points of $S$. Each
+pair forbids at most one value. If $M_r=0$ for $1\le r\le N$, the two
+lists of projected coordinates have equal power sums $P_r$ through $N$.
+Newton's identities
+\[
+ k e_k=\sum_{j=1}^k(-1)^{j-1}e_{k-j}P_j,\qquad e_0=1,
+\]
+then give identical elementary symmetric functions. The monic polynomials
+with the two lists as roots coincide, contradicting separation.
+Also $M_0=0$. Expanding $M_r$ proves the lower-degree assertion.
+
+For each $l$, equality of X-rays gives $M_q(-b_l,a_l)=0$ by summing
+the counts against $k^q$. Homogeneity gives vanishing on the whole
+line $a_ls+b_lt=0$. Its defining form divides $M_q$, as one sees by
+taking that form as a coordinate. The seven forms are pairwise
+nonproportional, so their product divides $M_q$. Thus $q\ge7$.
+\end{proof}
+
+\section{Balancing the seven directions}
+Fix a prime $p$. We can transform all points by any integral matrix
+$T$ of nonzero determinant. This preserves cardinality and replaces
+$M_r(w)$ by $M_r(T^{\mathsf T}w)$ for a column $w=(s,t)^{\mathsf T}$.
+In particular $q$ is unchanged. The new factors have direction vectors
+$Tu_l$, each of which may be rescaled by a nonzero rational number.
+
+\begin{lemma}\label{balance}
+One can choose $T$ and integral representatives $v_l$ of the seven
+transformed directions so that none reduces to zero modulo $p$.
+If $m$ of the representatives reduce to the horizontal direction, then
+\[
+             7\le(p+1)m,\qquad 2m\le7 .
+\]
+\end{lemma}
+\begin{proof}
+Among all such matrices and integral nonzero representatives, initially
+allowing zero reductions, minimize the positive integer
+\[
+             V=\prod_{i<j}|[v_i,v_j]|.
+\]
+The identity matrix supplies a candidate. If both coordinates of a
+representative were divisible by $p$, division by $p$ would decrease
+$V$ by a factor $p^6$. Thus each reduction represents a point of
+$\mathbf P^1(\F_p)$.
+
+There are $p+1$ classes. Send a most frequent class to the horizontal
+one. For a nonhorizontal class represented by $(a,b)$ take an integer
+$k$ with $kb\equiv a\pmod p$ and use $(x,y)\mapsto(y,x-ky)$.
+This has determinant $-1$, preserves the minimum and permutes the
+classes. The largest class size $m$ satisfies the first inequality.
+
+Now send $(x,y)$ to $(px,y)$ and divide each of the $m$ horizontal
+representatives modulo $p$ by $p$. The new vectors are integral.
+Each of the 21 determinants gains a factor $p$, and each divided vector
+removes a factor $p$ from six determinants. The new product is
+$Vp^{21-6m}$. By minimality $21-6m\ge0$, as required.
+\end{proof}
+
+\section{A coefficient that survives reduction}
+Use $p=2,3,5$ for $q=7,8,9$, respectively. The following rows list
+$\binom qi\bmod p$ in order of increasing $i$.
+\[
+\begin{array}{cc|l}
+ q&p&\text{residues}\\\hline
+ 7&2&1,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1,\ 1\\
+ 8&3&1,\ 2,\ 1,\ 2,\ 1,\ 2,\ 1,\ 2,\ 1\\
+ 9&5&1,\ 4,\ 1,\ 4,\ 1,\ 1,\ 4,\ 1,\ 4,\ 1
+\end{array}
+\]
+In the coordinates of Lemma~\ref{balance} put
+$H_i=\D(x^iy^{q-i})$, $d=\gcd_{0\le i\le q}|H_i|$ and $h_i=H_i/d$.
+The integer $d$ is positive since $M_q\ne0$. Let $a$ be the least
+index with $p\nmid h_a$ and put $b=q-a$.
+
+\begin{lemma}\label{first}
+$m\le a\le m+q-7$.
+\end{lemma}
+\begin{proof}
+The first nonzero term of $M_q/d$ modulo $p$, in increasing powers
+of $s$, has exponent $a$ by the displayed rows. Write
+$L=\prod_l(v_{l,1}s+v_{l,2}t)$. By Lemma~\ref{degree} we may write
+$M_q/d=\lambda LR$, where $\lambda\in\Q^\times$ and $R$ is an integral
+homogeneous polynomial of degree $q-7$ whose coefficients have gcd one.
+Both $L$ and $R$ are nonzero modulo $p$, so their product is as well.
+Writing $\lambda$ in lowest terms and clearing denominators shows
+that neither numerator nor denominator is divisible by $p$. Otherwise
+one side would vanish modulo $p$ and the other would not.
+
+Exactly $m$ factors of $L$ reduce to multiples of $s$, and the others
+have nonzero $t$ coefficient. Thus the least exponent of $s$ in the
+reduced product is $m$ plus the least exponent in the reduction of $R$.
+The latter lies between zero and $q-7$.
+\end{proof}
+
+\section{Counting independent functions}
+\begin{lemma}\label{rectangle}
+The functions $x^iy^j$ on $S$ with $0\le i\le a$ and $0\le j\le b$
+are linearly independent over $\Q$. Hence $|S|\ge(a+1)(b+1)$.
+\end{lemma}
+\begin{proof}
+Suppose a nonzero linear combination vanishes on $S$. Clear denominators
+and let $r$ be the highest total degree with a nonzero coefficient.
+Its degree-$r$ part is
+\[
+ \sum_{i\in I} c_i x^iy^{r-i},\quad
+ I=\{i:0\le i\le a,\ 0\le r-i\le b\}.
+\]
+For each $k\in I$ multiply the relation by $x^{a-k}y^{b-r+k}$
+and apply $\D$. All lower terms vanish by Lemma~\ref{degree}, and
+division by $d$ gives
+\[
+             \sum_{i\in I} c_i h_{a+i-k}=0 .
+\]
+The indices are valid since both exponents in each product are
+nonnegative and sum to $q$. Divide the coefficients $c_i$ in these
+equations by their common gcd. Choose the largest $k$ with $p\nmid c_k$.
+Modulo $p$ the terms with $i>k$ vanish by this choice, while those with
+$i<k$ vanish by minimality of $a$. This leaves $c_kh_a\ne0$ modulo $p$,
+a contradiction. The space of rational functions on the finite set
+$S$ has dimension $|S|$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, lower bound]
+The two inequalities in Lemma~\ref{balance} give
+$\lceil7/(p+1)\rceil\le m\le3$. Lemmas~\ref{first} and~\ref{rectangle}
+now give the following complete calculation.
+\[
+\begin{array}{ccccc}
+\toprule
+q&p&m&a&\min (a+1)(q-a+1)\\
+\midrule
+7&2&3&3&20\\
+8&3&2,3&2,3,4&21\\
+9&5&2,3&2,3,4,5&24\\
+\bottomrule
+\end{array}
+\]
+For instance, at degree seven the rectangle consists of the divisors
+of $x^3y^4$, with four choices of the first exponent and five of the
+second. Every row contradicts $|S|=2N\le18$.
+\end{proof}
+
+\section{Attainment}
+\begin{proof}[Proof of Theorem~\ref{main}, upper bound]
+Use the known construction of \cite[Table 3.1]{G}, up to interchange
+of axes and translation. Set
+\[
+ U=\{(1,0),(0,1),(1,1),(1,-1),(1,2),(2,1),(1,-2)\}.
+\]
+In the Laurent polynomial ring form
+$P=\prod_{(a,b)\in U}(1-X^aY^b)$. The coefficient of $X^xY^y$
+is a signed weight at $(x,y)$. For each $u\in U$, the corresponding
+factor subtracts a translate along $u$ from the product of the remaining
+factors. The sum of weights on every parallel line is therefore zero.
+Expansion gives weights $+1$ on $A$, $-1$ on $B$, and zero elsewhere,
+where
+\begin{align*}
+ A={}&\{(0,0),(1,3),(2,-3),(2,-1),(3,2),\\
+ &\qquad(4,5),(5,-2),(5,1),(6,4),(7,1)\},\\
+ B={}&\{(0,1),(1,-2),(2,1),(2,4),(3,-3),\\
+ &\qquad(4,0),(5,3),(5,5),(6,-1),(7,2)\}.
+\end{align*}
+The sets are disjoint and each has ten points.
+\end{proof}
+
+\section{Formal verification and scope}
+The Lean statement is \texttt{Tomography.seven\_minimum} in
+\texttt{SevenProof.lean}. It asserts \texttt{IsLeast sevenSizes 10},
+where membership requires two distinct finite subsets of $\Z^2$ of
+the specified size, seven nonzero pairwise nonparallel lattice vectors,
+and equality of the seven functions on all integer offsets.
+
+The formal proof permits overlap, using the difference of indicator
+functions on the union. It uses Newton's identities in
+\texttt{PowerSums.lean}, clears denominators during factor extraction
+in \texttt{BinaryForms.lean}, and minimizes the determinant product in
+\texttt{Balance.lean}. The files \texttt{Factors.lean} and
+\texttt{MomentAudit.lean} establish the coefficient and independence
+arguments. For the upper bound, \texttt{Bounds.lean} checks the
+coordinates directly at occupied offsets and proves equality elsewhere.
+Neither the polynomial expansion of the example nor a geometric
+enumeration is needed as a hypothesis.
+
+With Lean and Mathlib v4.19.0, run \texttt{lake build SevenProof}
+after fetching the dependencies, then \texttt{lake env lean SevenProof.lean}.
+The recorded clean build \cite{code} reports only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound} for the final theorem.
+The argument uses equality of signed counts. It does not resolve whether
+an unsigned set of eighteen points can have even counts in seven directions.
+
+\paragraph{Disclosure.}
+OpenAI Codex assisted with the literature search, proof development,
+Lean implementation, tests and manuscript preparation. The proof builds
+on \cite{A}. No claim of publication priority is made.
+
+\begin{thebibliography}{9}
+\bibitem{H} A. Alpers, \emph{On the Tomography of Discrete Structures},
+habilitation thesis, Table 4.
+\url{https://mediatum.ub.tum.de/doc/1441933/1441933.pdf}.
+\bibitem{A} A. Alpers, \emph{A quadratic lower bound for lattice sets
+not determined by their X-rays}, 2026.
+\href{https://arxiv.org/abs/2612.15212v1}{arXiv:2612.15212v1}.
+\bibitem{AL} A. Alpers and D. G. Larman, \emph{The smallest sets of
+points not determined by their X-rays}, 2014.
+\href{https://arxiv.org/abs/1406.0781}{arXiv:1406.0781}.
+\bibitem{G} V. Ghiglione, doctoral thesis, Technical University of Munich,
+Table 3.1. \url{https://mediatum.ub.tum.de/doc/1453778/882647.pdf}.
+\bibitem{code} T. de Gaspari, \emph{Seven Views, Two Images},
+Lean sources and build log, revision \texttt{2c54888}.
+\url{https://github.com/ae-hackathons/seven-views/tree/2c54888}.
+\end{thebibliography}
+\end{document}

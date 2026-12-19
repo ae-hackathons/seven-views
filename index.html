@@ -14,7 +14,7 @@ button{font:inherit;color:inherit;background:#1c2c42;border:1px solid #4d637d;bo
 article{border-top:1px solid #354357;margin-top:26px;max-width:920px}article p{max-width:790px;margin:10px 0}footer{margin-top:33px}table{width:100%;max-width:760px;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:22px 0}th,td{text-align:right;padding:7px;border-bottom:1px solid #354357}th:first-child,td:first-child{text-align:left}th{color:#b7c8dd;font-size:14px}summary{cursor:pointer;font-weight:bold;margin-top:22px}
 @media(max-width:780px){.layout{display:flex;flex-direction:column;gap:20px}.board{max-width:280px}.pair{gap:4%}main{padding-top:16px}header{gap:8px}.row{gap:7px}.row button{font-size:14px}td,th{padding:5px 2px;font-size:13px}}
 </style></head><body><main>
-<header><strong>Discrete tomography</strong><nav><a href="#argument">Proof</a><a href="https://github.com/ae-hackathons/seven-views">Source &amp; Lean</a></nav></header>
+<header><strong>Discrete tomography</strong><nav><a href="#argument">Proof idea</a><a href="paper.pdf">Paper</a><a href="talk.pdf">Slides</a><a href="https://github.com/ae-hackathons/seven-views">Source &amp; Lean</a></nav></header>
 <h1>Seven views, two images</h1>
 <p>These pictures share no pixels. Count along any of the seven directions and every line gives the same answer.</p>
 <div class="layout"><div><div class="pair"><section><div class="row"><b>Image A</b><small id="n0"></small></div><div id="a" class="board"></div></section>
@@ -35,7 +35,7 @@ article{border-top:1px solid #354357;margin-top:26px;max-width:920px}article p{m
 <tr><td>7</td><td>2</td><td>20</td></tr><tr><td>8</td><td>3</td><td>21</td></tr><tr><td>9</td><td>5</td><td>24</td></tr></tbody></table>
 <p>All three bounds exceed 18. The images above attain the minimum of ten pixels each.</p></details>
 <h2>What Lean proved</h2><p>The theorem covers every finite pair on the integer lattice, with no limit on coordinates or slopes. It also checks the example at every offset. The proof uses only Lean’s standard axioms.</p>
-<nav><a href="SevenViews-SecondProof.pdf">Proof PDF</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean">Lean theorem</a><a href="evidence/moments.txt">Build log</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/review/REVIEW.md">Research review</a></nav></article>
+<nav><a href="SevenViews-SecondProof.pdf">Short proof note</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/SevenProof.lean">Lean theorem</a><a href="evidence/moments.txt">Build log</a><a href="https://github.com/ae-hackathons/seven-views/blob/main/review/REVIEW.md">Research review</a></nav></article>
 <footer>Tiago de Gaspari · AIAF Hackathons <a href="https://github.com/ae-hackathons/seven-views/blob/main/priority.md">Prior work</a></footer></main>
 <script>
 const $=id=>document.getElementById(id)
