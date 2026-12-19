@@ -1,5 +1,9 @@
 # Seven Views, Two Images
 
+**Formal proof in Lean 4**
+
+[Slides 14–16](talk.pdf#page=14) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
 [Full paper](https://ae-hackathons.github.io/seven-views/paper.pdf) · [LaTeX source](paper.tex) · [Public slides](https://ae-hackathons.github.io/seven-views/talk.pdf) · [Five-minute talk](TALK.md) · [Submission](SUBMISSION.md) · [Fresh Lean build](proof-check.txt)
 
 [Try the interactive demo](https://ae-hackathons.github.io/seven-views/) · [Read the proof](moments.md) · [Short proof note](SevenViews-SecondProof.pdf) · [Lean theorem](SevenProof.lean) · [Clean build](evidence/moments.txt)

@@ -216,3 +216,25 @@ Sources
 https://mediatum.ub.tum.de/doc/1441933/1441933.pdf#page=18
 https://arxiv.org/html/2612.15212v1
 https://github.com/ae-hackathons/seven-views/blob/main/priority.md
+
+## Formal proof in Lean 4
+
+[Slides 14–16](talk.pdf#page=14) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
+
+### 14. Seven scans force seven factors
+
+For each power, subtract the two sums of projected coordinates raised to that power. Every matching direction forces a linear factor. Seven distinct factors require degree at least seven. Nine power sums already determine nine projected values.
+
+The first lines below begin the contradiction proof. The differing lemma uses a projection separating the points and Newton’s identities.
+
+### 15. Why the lower bound reaches 20
+
+For degrees 7, 8 and 9 use primes 2, 3 and 5. Balancing the directions limits the first surviving exponent a. The monomials dividing the surviving term give (a + 1)(q − a + 1) independent functions.
+
+Here a is t + e. The proof below checks the final finite inequality. The rectangle lemma proves independence by isolating a surviving term in any proposed relation.
+
+### 16. Ten pixels per image are necessary
+
+Two images with at most nine pixels each occupy at most 18 sites. Those sites can support at most 18 independent functions. The proof needs at least 20. The known ten-pixel pair then attains the minimum.
+
+The first branch supplies the known example. The second uses uniqueness to contradict a smaller pair. The result concerns equal integer line sums in seven pairwise nonparallel lattice directions.
