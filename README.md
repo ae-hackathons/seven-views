@@ -1,5 +1,11 @@
 # Seven Views, Two Images
 
+> **Indago · Local Lean check**
+>
+> Indago’s local Lean checker passed 80 theorem declarations in the nine modules of the moment proof. The hosted paper review has not run.
+>
+> [Local verification record](INDAGO.md) · [Indago checker](https://github.com/ae-hackathons/indago/blob/5411ece1c63b38e4ed3aba070a323145e93eec06/backend/proofaudit/checks/lean/Check.lean)
+
 **Formal proof in Lean 4**
 
 [Slides 14–16](talk.pdf#page=14) explain the proof and show the Lean code for the main steps. The appendix speaker notes contain the full source. The [Lean project](lean-proof.zip) includes the source files, build instructions and verification log. The same ZIP is attached to the PDF.
